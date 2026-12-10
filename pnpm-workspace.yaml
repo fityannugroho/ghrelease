@@ -4,7 +4,9 @@ packages:
 allowBuilds:
   esbuild: true
 
+# Temporary security overrides (last resort). Remove when upstream bumps:
+# - satori/@vercel/og chain allows fflate >=0.7.5
+# - @tailwindcss/typography allows postcss-selector-parser >=6.1.5
 overrides:
-  esbuild: "^0.28.1"
-  postcss: "^8.5.23"
-  "@babel/core": "^7.29.1"
+  fflate: ">=0.7.5"
+  postcss-selector-parser: ">=6.1.5"
