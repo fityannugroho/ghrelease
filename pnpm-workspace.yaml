@@ -5,6 +5,10 @@ allowBuilds:
   esbuild: true
   workerd: true
 
+# Freshly published package allowed for this lockfile (minimumReleaseAge policy).
+minimumReleaseAgeExclude:
+  - "@types/node@26.6.12"
+
 # Temporary security overrides (last resort). Remove when upstream bumps:
 # - satori/@vercel/og chain allows fflate >=0.7.5
 # - @tailwindcss/typography allows postcss-selector-parser >=6.1.5
