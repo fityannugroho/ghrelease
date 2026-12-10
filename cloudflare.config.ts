@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from 'cf/config'
+import { bindings, defineConfig, defineWorker, exports } from 'cf/config'
 
 export default defineConfig({
   worker: defineWorker({
@@ -9,6 +9,10 @@ export default defineConfig({
       htmlHandling: 'none',
       notFoundHandling: 'none',
       runWorkerFirst: ['/*', '!/_next/static/*', '!/*/_next/static/*'],
+    },
+    exports: {
+      // Compatibility shim: existing deployed DO namespace (no destructive migration).
+      DOQueueHandler: exports.durableObject({ storage: 'sqlite' }),
     },
     env: {
       ASSETS: bindings.assets(),
