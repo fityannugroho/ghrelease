@@ -1,10 +1,9 @@
 ## GitHub Release Viewer
 
-[![screenshot](/public/og-image.png)](https://ghrelease.fityan.tech)
+![screenshot](/public/og-image.png)
 
 **GitHub Release page with better UX.** Read and discover release notes of any GitHub public repository with ease.
 
-👉 **https://ghrelease.fityan.tech** 👈
 
 ## Tech stack
 
