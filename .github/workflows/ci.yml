@@ -52,7 +52,7 @@ jobs:
       - name: Smoke test (vite preview)
         run: |
           # Start preview server in background (A1: vite preview, no node .output)
-          pnpm start -- --host 127.0.0.1 --port 4173 --strictPort &
+          pnpm start &
           SERVER_PID=$!
 
           # Wait for server to be ready

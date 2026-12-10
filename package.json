@@ -24,12 +24,12 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
-    "start": "vite preview",
+    "start": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
-    "start:vinext": "vite preview",
+    "start:vinext": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
