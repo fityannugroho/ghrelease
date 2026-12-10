@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -12,7 +12,10 @@
       "!**/node_modules",
       "!!**/dist",
       "!!**/coverage",
-      "!!**/.next"
+      "!!**/.vinext",
+      "!!**/.cloudflare",
+      "!!**/.agents/skills/migrate-to-vinext",
+      "!!**/.agents/rules"
     ]
   },
   "formatter": {
@@ -35,9 +38,7 @@
   },
   "linter": {
     "enabled": true,
-    "domains": {
-      "next": "recommended"
-    },
+    "domains": {},
     "rules": {
       "preset": "recommended",
       "correctness": {

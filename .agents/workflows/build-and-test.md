@@ -1,6 +1,6 @@
 # Build, Lint, Test Workflow
 
-This project uses pnpm, Next.js, and Biome. Follow these commands and order.
+This project uses pnpm, Vinext/Vite, and Biome. Follow these commands and order.
 
 ## Install
 
@@ -27,11 +27,10 @@ pnpm lint:fix
 ## Type Checking
 
 - There is no separate typecheck script.
-- `pnpm build` runs type checks in Next.js.
-- For a quick, explicit type check:
+- For an explicit type check:
 
 ```bash
-pnpm tsc --noEmit
+pnpm exec tsc --noEmit
 ```
 
 ## Build
@@ -40,8 +39,7 @@ pnpm tsc --noEmit
 pnpm build
 ```
 
-- Output: `.next/`.
-- Expected warning about `metadataBase` is ok.
+- Builds the vinext app (Vite-based build).
 
 ## Dev Server
 
@@ -49,11 +47,13 @@ pnpm build
 pnpm dev
 ```
 
-## Production Run (Smoke Test)
+## Preview / Smoke Test
 
 ```bash
 pnpm start
 ```
+
+- Runs `vite preview` for the built app (A1 local preview).
 
 ## Single Test / Targeted Checks
 
@@ -75,12 +75,12 @@ pnpm lint:fix -- --files "path/to/file.tsx"
 - Typecheck only:
 
 ```bash
-pnpm tsc --noEmit
+pnpm exec tsc --noEmit
 ```
 
-## CI Expectations (matches local)
+## CI Expectations (A1 target)
 
 - `pnpm install --frozen-lockfile`
 - `pnpm lint`
 - `pnpm build`
-- `pnpm start` for a smoke test
+- `pnpm start` (or `vite preview`) for smoke test
