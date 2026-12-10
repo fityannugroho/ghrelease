@@ -5,12 +5,12 @@
 No Cloudflare, no deployment. Simplest possible config.
 
 ```ts
-import vinext from "vinext";
-import { defineConfig } from "vite";
+import vinext from 'vinext'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [vinext()],
-});
+})
 ```
 
 ## App Router — Local Development
@@ -18,12 +18,12 @@ export default defineConfig({
 vinext auto-registers `@vitejs/plugin-rsc` when an `app/` directory is detected and the `rsc` option is not `false`. No extra config needed.
 
 ```ts
-import vinext from "vinext";
-import { defineConfig } from "vite";
+import vinext from 'vinext'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [vinext()],
-});
+})
 ```
 
 To disable auto-registration (e.g., Pages Router only project with an unused `app/` dir):
@@ -31,19 +31,19 @@ To disable auto-registration (e.g., Pages Router only project with an unused `ap
 ```ts
 export default defineConfig({
   plugins: [vinext({ rsc: false })],
-});
+})
 ```
 
 ## Pages Router — Cloudflare Workers
 
 ```ts
-import vinext from "vinext";
-import { cloudflare } from "@cloudflare/vite-plugin";
-import { defineConfig } from "vite";
+import vinext from 'vinext'
+import { cloudflare } from '@cloudflare/vite-plugin'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [vinext(), cloudflare()],
-});
+})
 ```
 
 ## App Router — Cloudflare Workers
@@ -51,26 +51,26 @@ export default defineConfig({
 Full manual config with explicit RSC plugin registration and Cloudflare multi-environment setup:
 
 ```ts
-import { defineConfig } from "vite";
-import vinext from "vinext";
-import rsc from "@vitejs/plugin-rsc";
-import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig } from 'vite'
+import vinext from 'vinext'
+import rsc from '@vitejs/plugin-rsc'
+import { cloudflare } from '@cloudflare/vite-plugin'
 
 export default defineConfig({
   plugins: [
     vinext(),
     rsc({
       entries: {
-        rsc: "virtual:vinext-rsc-entry",
-        ssr: "virtual:vinext-app-ssr-entry",
-        client: "virtual:vinext-app-browser-entry",
+        rsc: 'virtual:vinext-rsc-entry',
+        ssr: 'virtual:vinext-app-ssr-entry',
+        client: 'virtual:vinext-app-browser-entry',
       },
     }),
     cloudflare({
-      viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
+      viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },
     }),
   ],
-});
+})
 ```
 
 In most cases `vinext deploy` generates this automatically. Only use manual config when customizing the worker entry or adding bindings.
@@ -115,21 +115,21 @@ Use `import { env } from "cloudflare:workers"` in server components, route handl
 
 ```tsx
 // app/page.tsx (server component)
-import { env } from "cloudflare:workers";
+import { env } from 'cloudflare:workers'
 
 export default async function Page() {
-  const result = await env.DB.prepare("SELECT * FROM posts").all();
-  return <div>{JSON.stringify(result)}</div>;
+  const result = await env.DB.prepare('SELECT * FROM posts').all()
+  return <div>{JSON.stringify(result)}</div>
 }
 ```
 
 ```ts
 // app/api/data/route.ts (route handler)
-import { env } from "cloudflare:workers";
+import { env } from 'cloudflare:workers'
 
 export async function GET() {
-  const value = await env.CACHE.get("key");
-  return Response.json({ value });
+  const value = await env.CACHE.get('key')
+  return Response.json({ value })
 }
 ```
 
@@ -141,7 +141,9 @@ Define bindings in `wrangler.jsonc`:
   "compatibility_date": "2026-02-12",
   "compatibility_flags": ["nodejs_compat"],
   "main": "vinext/server/app-router-entry",
-  "d1_databases": [{ "binding": "DB", "database_name": "my-db", "database_id": "..." }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "my-db", "database_id": "..." }
+  ],
   "kv_namespaces": [{ "binding": "CACHE", "id": "..." }],
   "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "my-bucket" }],
   "ai": { "binding": "AI" }
@@ -157,13 +159,13 @@ Do NOT use `getPlatformProxy()`, `getRequestContext()`, or custom worker entries
 For deploying to Vercel, Netlify, AWS, Deno Deploy, or any other Nitro-supported platform:
 
 ```ts
-import { defineConfig } from "vite";
-import vinext from "vinext";
-import { nitro } from "nitro/vite";
+import { defineConfig } from 'vite'
+import vinext from 'vinext'
+import { nitro } from 'nitro/vite'
 
 export default defineConfig({
   plugins: [vinext(), nitro()],
-});
+})
 ```
 
 Build with a preset:
@@ -181,17 +183,17 @@ Nitro auto-detects the platform in most CI/CD environments, so the `NITRO_PRESET
 
 ## VinextOptions
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `appDir` | `string` | project root | Custom base directory for `app/` and `pages/` |
-| `rsc` | `boolean` | `true` | Auto-register `@vitejs/plugin-rsc` for App Router |
+| Option   | Type      | Default      | Description                                       |
+| -------- | --------- | ------------ | ------------------------------------------------- |
+| `appDir` | `string`  | project root | Custom base directory for `app/` and `pages/`     |
+| `rsc`    | `boolean` | `true`       | Auto-register `@vitejs/plugin-rsc` for App Router |
 
 ## vinext deploy flags
 
-| Flag | Description |
-|------|-------------|
-| `--preview` | Deploy to preview environment |
-| `--name <name>` | Override worker name |
-| `--skip-build` | Skip build step (deploy existing output) |
-| `--dry-run` | Generate config without deploying |
-| `--experimental-tpr` | Enable Traffic-aware Pre-Rendering |
+| Flag                 | Description                              |
+| -------------------- | ---------------------------------------- |
+| `--preview`          | Deploy to preview environment            |
+| `--name <name>`      | Override worker name                     |
+| `--skip-build`       | Skip build step (deploy existing output) |
+| `--dry-run`          | Generate config without deploying        |
+| `--experimental-tpr` | Enable Traffic-aware Pre-Rendering       |

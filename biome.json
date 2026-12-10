@@ -13,9 +13,7 @@
       "!!**/dist",
       "!!**/coverage",
       "!!**/.vinext",
-      "!!**/.cloudflare",
-      "!!**/.agents/skills/migrate-to-vinext",
-      "!!**/.agents/rules"
+      "!!**/.cloudflare"
     ]
   },
   "formatter": {
@@ -66,5 +64,11 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
+  },
+  "overrides": []
 }
