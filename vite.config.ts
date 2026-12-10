@@ -1,7 +1,17 @@
-import { nitro } from 'nitro/vite'
+import { cloudflare } from '@cloudflare/vite-plugin'
 import vinext from 'vinext'
 import { defineConfig } from 'vite'
 
-export default defineConfig(({ command }) => ({
-  plugins: [vinext(), command === 'build' && nitro()],
-}))
+export default defineConfig({
+  plugins: [
+    vinext({
+      prerender: { routes: '*' },
+    }),
+    cloudflare({
+      viteEnvironment: {
+        name: 'rsc',
+        childEnvironments: ['ssr'],
+      },
+    }),
+  ],
+})

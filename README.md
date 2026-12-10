@@ -8,10 +8,12 @@
 
 ## Tech stack
 
-- Next.js 16 (app router)
-- Tailwind CSS
+- Vinext (Vite-based Next.js-compatible framework)
+- React 19
+- Tailwind CSS 4
 - Shadcn UI
 - Tanstack Query
+- Cloudflare Workers
 
 ## Installation
 
@@ -23,15 +25,26 @@
 ### Steps
 
 - Clone this project
-- Install the packages: `pnpm i`
+- Install the packages: `pnpm install`
 - Run the development server: `pnpm dev`
 - Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Build and preview
+
+```bash
+pnpm lint
+pnpm build
+pnpm start
+```
+
+`pnpm start` runs `vite preview` for the built app.
+
 ## Deployment
 
-You can deploy this project using Vercel, Cloudflare, or any other hosting provider.
+This project targets **Cloudflare Workers** via vinext.
 
-If you want to deploy this project on **Cloudflare Workers**, we have set up the configuration for you. Switch to [`deploy-cloudflare` branch](https://github.com/fityannugroho/ghrelease/tree/deploy-cloudflare).
+- Deploy command (Workers Builds): `pnpm run deploy:vinext`
+- Preview deploy command: `pnpm exec vinext-cloudflare previews deploy`
 
 ## License
 

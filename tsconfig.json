@@ -13,21 +13,21 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
     "paths": {
-      "@/*": ["./*"]
-    }
+      "@/*": ["./*"],
+      "next": ["./node_modules/vinext/dist/shims/metadata"],
+      "next/link": ["./node_modules/vinext/dist/shims/link"],
+      "next/image": ["./node_modules/vinext/dist/shims/image"],
+      "next/navigation": ["./node_modules/vinext/dist/shims/navigation"],
+      "next/script": ["./node_modules/vinext/dist/shims/script"],
+      "next/font/local": ["./node_modules/vinext/dist/shims/font-local"],
+      "next/font/google": ["./node_modules/vinext/dist/shims/font-google"],
+      "next/headers": ["./node_modules/vinext/dist/shims/headers"],
+      "next/server": ["./node_modules/vinext/dist/shims/server"],
+      "next/og": ["./node_modules/vinext/dist/shims/og"]
+    },
+    "types": ["vite/client"]
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-  ],
-  "exclude": ["node_modules"]
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "next.config.ts"]
 }

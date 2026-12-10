@@ -17,11 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22, 24]
+        node-version: [ 22, 24 ]
       fail-fast: false
     name: Node.js ${{ matrix.node-version }}
     env:
-      NEXT_PUBLIC_BASE_URL: http://localhost:3000
+      NEXT_PUBLIC_BASE_URL: http://127.0.0.1:4173
+      # Umami analytics are optional; do not require secrets for CI smoke.
+      NEXT_PUBLIC_UMAMI_SCRIPT_URL: ""
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: ""
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -46,18 +49,18 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Run smoke test
+      - name: Smoke test (vite preview)
         run: |
-          # Start the server in background
+          # Start preview server in background (vite preview, no node .output)
           pnpm start &
           SERVER_PID=$!
 
           # Wait for server to be ready
-          echo "Waiting for server to start..."
-          timeout 30 bash -c 'until curl -f http://localhost:3000 > /dev/null 2>&1; do sleep 1; done'
+          echo "Waiting for preview server to start..."
+          timeout 30 bash -c 'until curl -fsS http://127.0.0.1:4173 > /dev/null 2>&1; do sleep 1; done'
 
           # Check if server is responding
-          curl -f http://localhost:3000 || exit 1
+          curl -fsS http://127.0.0.1:4173 > /dev/null || exit 1
 
           # Cleanup
           kill $SERVER_PID
