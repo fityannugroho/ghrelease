@@ -3,6 +3,7 @@ packages:
 
 allowBuilds:
   esbuild: true
+  workerd: true
 
 # Temporary security overrides (last resort). Remove when upstream bumps:
 # - satori/@vercel/og chain allows fflate >=0.7.5
