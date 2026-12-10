@@ -36,6 +36,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# next.js leftovers (defensive)
+/.next/
+next-env.d.ts
+
 # vinext / vite
 /dist/
 .vinext/
