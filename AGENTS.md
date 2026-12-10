@@ -3,7 +3,7 @@
 ## Tech Stack
 
 - Stack: Vinext (Vite-based Next.js-compatible framework), React 19, TypeScript 7, Tailwind CSS 4, Shadcn UI
-- Deployment target: Cloudflare Workers (A1, vinext Cloudflare)
+- Deployment target: Cloudflare Workers (vinext Cloudflare)
 - Tooling: pnpm, Biome (lint + format), Tanstack Query, Vite
 - Module system: ESM (`"type": "module"` in package.json)
 - Node: >= 22.0.0, pnpm: >= 11.0.0

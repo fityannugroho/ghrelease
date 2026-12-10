@@ -53,7 +53,7 @@ pnpm dev
 pnpm start
 ```
 
-- Runs `vite preview` for the built app (A1 local preview).
+- Runs `vite preview` for the built app (local preview).
 
 ## Single Test / Targeted Checks
 
@@ -78,7 +78,7 @@ pnpm lint:fix -- --files "path/to/file.tsx"
 pnpm exec tsc --noEmit
 ```
 
-## CI Expectations (A1 target)
+## CI Expectations (Cloudflare Workers target)
 
 - `pnpm install --frozen-lockfile`
 - `pnpm lint`

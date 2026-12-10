@@ -51,7 +51,7 @@ jobs:
 
       - name: Smoke test (vite preview)
         run: |
-          # Start preview server in background (A1: vite preview, no node .output)
+          # Start preview server in background (vite preview, no node .output)
           pnpm start &
           SERVER_PID=$!
 

@@ -13,7 +13,7 @@
 - Tailwind CSS 4
 - Shadcn UI
 - Tanstack Query
-- Cloudflare Workers (A1 deployment target)
+- Cloudflare Workers
 
 ## Installation
 
@@ -41,7 +41,7 @@ pnpm start
 
 ## Deployment
 
-This project targets **Cloudflare Workers** (vinext Cloudflare A1 setup).
+This project targets **Cloudflare Workers** via vinext.
 
 - Deploy command (Workers Builds): `pnpm run deploy:vinext`
 - Preview deploy command: `pnpm exec vinext-cloudflare previews deploy`
