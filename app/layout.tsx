@@ -6,6 +6,7 @@ import { ThemeProvider } from 'next-themes'
 import QueryClientProvider from '@/components/QueryClientProvider'
 import { Toaster } from '@/components/ui/sonner'
 import { APP_NAME } from '@/lib/const'
+import { OG_IMAGE, SITE_URL } from '@/lib/site'
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -26,11 +27,13 @@ const title: Metadata['title'] = {
 const description: Metadata['description'] =
   'GitHub Release page with better UX. Read and discover GitHub repository release notes with ease.'
 
-const images: NonNullable<Metadata['openGraph']>['images'] = '/og-image.png'
-
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title,
   description,
+  alternates: {
+    canonical: '/',
+  },
   robots: {
     index: true,
     follow: true,
@@ -39,14 +42,15 @@ export const metadata: Metadata = {
     siteName: APP_NAME,
     title,
     description,
-    images,
+    url: '/',
+    images: OG_IMAGE,
   },
   twitter: {
     card: 'summary_large_image',
     site: APP_NAME,
     title,
     description,
-    images,
+    images: OG_IMAGE,
   },
   keywords: `${APP_NAME}, github, release, release viewer, reader, github repository, github tags, github versions, github release, web tools`,
 }
