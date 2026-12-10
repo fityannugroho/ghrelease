@@ -4,7 +4,6 @@
 
 **GitHub Release page with better UX.** Read and discover release notes of any GitHub public repository with ease.
 
-
 ## Tech stack
 
 - Vinext (Vite-based Next.js-compatible framework)
